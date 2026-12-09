@@ -43,6 +43,24 @@ final class ConsoleTests: XCTestCase {
         XCTAssertFalse(before.contains(after.last!))
     }
 
+    func testLayoutFromFirmwareIdentifier() {
+        for identifier in ["uni_v2", "uni_v2_kb2040", "uni_custom"] {
+            XCTAssertEqual(BoardLayout(configuration: identifier), .uni)
+        }
+        XCTAssertNil(BoardLayout(configuration: "other_uni_custom"))
+        XCTAssertEqual(BoardLayout(configuration: "polyglot"), .polyglot)
+        XCTAssertEqual(BoardLayout(configuration: "asterisk_pre_kickstarter"), .asterisk)
+    }
+
+    func testAutomaticAndSavedLayoutSelections() {
+        for board in [BoardLayout.uni, .polyglot, .asterisk] {
+            XCTAssertEqual(BoardLayout.displayed(selection: BoardLayout.matchConnected, board: board), board)
+            for manual in BoardLayout.allCases {
+                XCTAssertEqual(BoardLayout.displayed(selection: manual.rawValue, board: board), manual)
+            }
+        }
+    }
+
     func testLayoutMapping() {
         for board in [BoardLayout.uni, .polyglot, .asterisk] {
             XCTAssertEqual(board.masks(for: board), (0..<board.keyCount).map { UInt64(1) << $0 })
@@ -57,6 +75,49 @@ final class ConsoleTests: XCTestCase {
         let data = Data([0, 0, 0, 0, 0, 6])
         state.apply("EV e: b\nd: " + data.base64EncodedString())
         XCTAssertEqual(state.held, 1 << 41)
+    }
+
+    private func keyboard(_ id: UInt64, serial: String?, port: Int) -> KeyboardDevice {
+        KeyboardDevice(id: id, name: "The Uni", vendor: 0x9000, product: 1, serial: serial, location: port)
+    }
+
+    func testAutomaticSelectionAndFailover() {
+        let a = keyboard(1, serial: "A", port: 1)
+        let b = keyboard(2, serial: "B", port: 2)
+        var picker = DevicePicker()
+        XCTAssertNil(picker.candidate(keeping: nil, excluding: []))
+        picker.devices = [b]
+        XCTAssertEqual(picker.candidate(keeping: nil, excluding: []), b)
+        picker.devices.append(a)
+        XCTAssertEqual(picker.candidate(keeping: b.id, excluding: []), b)
+        XCTAssertEqual(picker.candidate(keeping: b.id, excluding: [b.id]), a)
+        XCTAssertNotEqual(picker.title(for: a), picker.title(for: b))
+    }
+
+    func testExplicitChoiceWaitsAndRestoresAcrossAttachments() throws {
+        let selected = keyboard(1, serial: "A", port: 1)
+        let other = keyboard(2, serial: "B", port: 2)
+        let data = try JSONEncoder().encode(DevicePreference(selected, among: [selected, other]))
+        var picker = DevicePicker(devices: [other], preference: try JSONDecoder().decode(DevicePreference.self, from: data))
+        XCTAssertNil(picker.candidate(keeping: other.id, excluding: []))
+        let restored = keyboard(3, serial: "A", port: 4)
+        picker.devices.append(restored)
+        XCTAssertEqual(picker.candidate(keeping: other.id, excluding: []), restored)
+        XCTAssertNil(picker.candidate(keeping: nil, excluding: [restored.id]))
+    }
+
+    func testDuplicateAndMissingSerialNumbersUsePort() {
+        for serial: String? in [nil, "shared"] {
+            let a = keyboard(1, serial: serial, port: 1)
+            let b = keyboard(2, serial: serial, port: 2)
+            var picker = DevicePicker(devices: [a, b], preference: DevicePreference(b, among: [a, b]))
+            XCTAssertNotEqual(picker.title(for: a), picker.title(for: b))
+            XCTAssertEqual(picker.selected, b)
+            picker.devices = [a]
+            XCTAssertNil(picker.selected)
+            picker.devices.append(keyboard(3, serial: serial, port: 2))
+            XCTAssertEqual(picker.selected?.id, 3)
+        }
     }
 
 }

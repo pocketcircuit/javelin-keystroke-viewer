@@ -170,6 +170,13 @@
 			<key>sourceTree</key>
 			<string>&lt;group&gt;</string>
 		</dict>
+		<key>21CB8FF753EC471DB917E428</key>
+		<dict>
+			<key>fileRef</key>
+			<string>5F56A2E1D7A943BEA1DA2A75</string>
+			<key>isa</key>
+			<string>PBXBuildFile</string>
+		</dict>
 		<key>24710531881F5459AAE20EE9</key>
 		<dict>
 			<key>buildActionMask</key>
@@ -182,6 +189,7 @@
 				<string>45A8F81AB43C5E718D94FC8F</string>
 				<string>30B9F179DF4A43A8A9531FA4</string>
 				<string>5951E1744BB34B90B026C360</string>
+				<string>21CB8FF753EC471DB917E428</string>
 			</array>
 			<key>isa</key>
 			<string>PBXSourcesBuildPhase</string>
@@ -244,7 +252,7 @@
 			<key>path</key>
 			<string>uni-layout.svg</string>
 			<key>sourceTree</key>
-			<string>SOURCE_ROOT</string>
+			<string>&lt;group&gt;</string>
 		</dict>
 		<key>45A8F81AB43C5E718D94FC8F</key>
 		<dict>
@@ -303,6 +311,17 @@
 			<string>XCBuildConfiguration</string>
 			<key>name</key>
 			<string>Release</string>
+		</dict>
+		<key>5F56A2E1D7A943BEA1DA2A75</key>
+		<dict>
+			<key>isa</key>
+			<string>PBXFileReference</string>
+			<key>lastKnownFileType</key>
+			<string>sourcecode.swift</string>
+			<key>path</key>
+			<string>DevicePicker.swift</string>
+			<key>sourceTree</key>
+			<string>&lt;group&gt;</string>
 		</dict>
 		<key>62B7153F6D5B55FA80962806</key>
 		<dict>
@@ -544,6 +563,7 @@
 				<string>16773A9E697055BFA1DB065B</string>
 				<string>1F1FBD2C84DF547696654356</string>
 				<string>6FC6BE6A072C4FD8A6EDDD21</string>
+				<string>5F56A2E1D7A943BEA1DA2A75</string>
 			</array>
 			<key>isa</key>
 			<string>PBXGroup</string>
@@ -658,6 +678,13 @@
 			<key>isa</key>
 			<string>PBXBuildFile</string>
 		</dict>
+		<key>EFA4C10F8F58442686F84040</key>
+		<dict>
+			<key>fileRef</key>
+			<string>5F56A2E1D7A943BEA1DA2A75</string>
+			<key>isa</key>
+			<string>PBXBuildFile</string>
+		</dict>
 		<key>F6A320A433294A4892B72269</key>
 		<dict>
 			<key>isa</key>
@@ -699,6 +726,7 @@
 				<string>E21DC35E13C9570DA31D2013</string>
 				<string>D8D4D389544A5077A8BD5365</string>
 				<string>0A1E9746F0014F51BFABAA3C</string>
+				<string>EFA4C10F8F58442686F84040</string>
 			</array>
 			<key>isa</key>
 			<string>PBXSourcesBuildPhase</string>

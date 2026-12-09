@@ -6,10 +6,11 @@ struct Viewer: View {
 
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
-    @AppStorage(BoardLayout.preference) private var layout = BoardLayout.uni
+    @AppStorage(BoardLayout.preference) private var selection = BoardLayout.matchConnected
 
     var body: some View {
         GeometryReader { geometry in
+            let layout = BoardLayout.displayed(selection: selection, board: session.keyboard.board)
             let artwork = LayoutArtwork.layouts[layout]!
             let size = artwork.image.size
             let masks = layout.masks(for: session.keyboard.board)

@@ -8,9 +8,15 @@ enum BoardLayout: String, CaseIterable {
 
     static let preference = "viewerLayout"
 
+    static let matchConnected = "Match Connected Board"
+
+    static func displayed(selection: String, board: BoardLayout) -> BoardLayout {
+        BoardLayout(rawValue: selection) ?? board
+    }
+
     init?(configuration: String) {
         switch configuration {
-        case "uni_v2", "uni_v2_kb2040", "uni_v4": self = .uni
+        case _ where configuration.hasPrefix("uni_"): self = .uni
         case "polyglot": self = .polyglot
         case "asterisk", "asterisk_pre_kickstarter": self = .asterisk
         default: return nil
