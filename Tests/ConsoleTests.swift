@@ -1,6 +1,39 @@
 import XCTest
+#if SWIFT_PACKAGE
+@testable import JavelinCore
+#endif
 
 final class ConsoleTests: XCTestCase {
+    func testConsoleHandshakeAndReplay() {
+        var session = ConsoleSession()
+        var keyboard = KeyboardState()
+        var framer = Framer()
+        let replies = ["c01 ID Hello stale", "c01 ID Hello " + session.token,
+                       "c01 Configuration: polyglot", "EV e: b\nd: AAAAAAAC",
+                       "c01 OK", "c01 OK", "EV e: p\no: ST", "EV e: b\nd: AAAAAAAA"]
+        var commands: [String] = []
+        var held: [UInt64] = []
+        var connected = false
+        let bytes = Array((replies.joined(separator: "\n\n") + "\n\n").utf8)
+        for offset in stride(from: 0, to: bytes.count, by: 13) {
+            for frame in framer.feed(Array(bytes[offset..<min(offset + 13, bytes.count)])) {
+                switch session.receive(frame, keyboard: &keyboard) {
+                case .write(let command): commands.append(command)
+                case .updated: held.append(keyboard.held)
+                case .connected: connected = true
+                case .failed(let reason, _): XCTFail(reason)
+                case .ignore: break
+                }
+            }
+        }
+        XCTAssertEqual(commands, ["info", "enable_events button_state,paper_tape", "run_script SlNTNAwACAABkFaSAQAAAA=="])
+        XCTAssertTrue(connected)
+        XCTAssertEqual(keyboard.board, .polyglot)
+        XCTAssertEqual(held, [1 << 41, 1 << 41, 0])
+        XCTAssertEqual(keyboard.tape.map(\.outline), ["ST"])
+        XCTAssertEqual(session.unsubscribe, "disable_events button_state,paper_tape")
+    }
+
     func testReportBoundaries() {
         let command = String(repeating: "x", count: 120)
         let reports = Console.reports(command, channel: "c07")

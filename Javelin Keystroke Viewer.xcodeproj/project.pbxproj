@@ -17,6 +17,17 @@
 			<key>isa</key>
 			<string>PBXBuildFile</string>
 		</dict>
+		<key>04FB18A614DA469EB6AEF93C</key>
+		<dict>
+			<key>isa</key>
+			<string>PBXFileReference</string>
+			<key>lastKnownFileType</key>
+			<string>folder.assetcatalog</string>
+			<key>path</key>
+			<string>Artwork.xcassets</string>
+			<key>sourceTree</key>
+			<string>&lt;group&gt;</string>
+		</dict>
 		<key>051E564D06735730B7D4AB24</key>
 		<dict>
 			<key>buildActionMask</key>
@@ -61,11 +72,19 @@
 				<string>1C9D26B0B2D950729366A754</string>
 				<string>E07AE734E2F955F69F789C70</string>
 				<string>1AD3F6C129245847883C6103</string>
+				<string>955AAE91A8A34653A6453BFF</string>
 			</array>
 			<key>isa</key>
 			<string>PBXGroup</string>
 			<key>sourceTree</key>
 			<string>&lt;group&gt;</string>
+		</dict>
+		<key>12F05F6C781E43AFB5BA77A8</key>
+		<dict>
+			<key>fileRef</key>
+			<string>16773A9E697055BFA1DB065B</string>
+			<key>isa</key>
+			<string>PBXBuildFile</string>
 		</dict>
 		<key>13C3D003C6C251E9900F1990</key>
 		<dict>
@@ -103,12 +122,51 @@
 			<key>sourceTree</key>
 			<string>&lt;group&gt;</string>
 		</dict>
+		<key>19873EF3DDAE4EA7BB0F7E2E</key>
+		<dict>
+			<key>buildSettings</key>
+			<dict>
+				<key>ARCHS</key>
+				<string>$(ARCHS_STANDARD)</string>
+				<key>CODE_SIGN_STYLE</key>
+				<string>Automatic</string>
+				<key>CURRENT_PROJECT_VERSION</key>
+				<string>1</string>
+				<key>GENERATE_INFOPLIST_FILE</key>
+				<string>YES</string>
+				<key>INFOPLIST_KEY_UIApplicationSceneManifest_Generation</key>
+				<string>YES</string>
+				<key>INFOPLIST_KEY_UILaunchScreen_Generation</key>
+				<string>YES</string>
+				<key>IPHONEOS_DEPLOYMENT_TARGET</key>
+				<string>16.0</string>
+				<key>MARKETING_VERSION</key>
+				<string>1.0</string>
+				<key>PRODUCT_BUNDLE_IDENTIFIER</key>
+				<string>org.javelin.keystrokeviewer.replay</string>
+				<key>PRODUCT_NAME</key>
+				<string>$(TARGET_NAME)</string>
+				<key>SDKROOT</key>
+				<string>iphoneos</string>
+				<key>SUPPORTED_PLATFORMS</key>
+				<string>iphoneos iphonesimulator</string>
+				<key>SWIFT_VERSION</key>
+				<string>5.0</string>
+				<key>TARGETED_DEVICE_FAMILY</key>
+				<string>1,2</string>
+			</dict>
+			<key>isa</key>
+			<string>XCBuildConfiguration</string>
+			<key>name</key>
+			<string>Release</string>
+		</dict>
 		<key>1AD3F6C129245847883C6103</key>
 		<dict>
 			<key>children</key>
 			<array>
 				<string>4125B9AC8EA5528A99C4CDF9</string>
 				<string>62B7153F6D5B55FA80962806</string>
+				<string>A031A684AC704D5F8EC5F654</string>
 			</array>
 			<key>isa</key>
 			<string>PBXGroup</string>
@@ -132,6 +190,13 @@
 			<string>Resources</string>
 			<key>sourceTree</key>
 			<string>&lt;group&gt;</string>
+		</dict>
+		<key>1D05B64C1D3844AD89534EFA</key>
+		<dict>
+			<key>fileRef</key>
+			<string>42C63F3739DE4DE28FE18462</string>
+			<key>isa</key>
+			<string>PBXBuildFile</string>
 		</dict>
 		<key>1E625913D4AD56F8A9619D38</key>
 		<dict>
@@ -221,6 +286,23 @@
 			<key>isa</key>
 			<string>PBXBuildFile</string>
 		</dict>
+		<key>35F9900273C24030ACA400E0</key>
+		<dict>
+			<key>buildActionMask</key>
+			<string>2147483647</string>
+			<key>files</key>
+			<array>
+				<string>3F044638F0EA4ABFA9563EBB</string>
+				<string>FEA8005BBB014948839B6B51</string>
+				<string>A459CAEA9C454B438AC33A4B</string>
+				<string>4E47B0D8AADA44CB85DEEBA6</string>
+				<string>C7DC45EF0B104368B07730EF</string>
+			</array>
+			<key>isa</key>
+			<string>PBXResourcesBuildPhase</string>
+			<key>runOnlyForDeploymentPostprocessing</key>
+			<string>0</string>
+		</dict>
 		<key>3830831DB31B4AB3BFAA2CFF</key>
 		<dict>
 			<key>isa</key>
@@ -232,6 +314,13 @@
 			<key>sourceTree</key>
 			<string>&lt;group&gt;</string>
 		</dict>
+		<key>3F044638F0EA4ABFA9563EBB</key>
+		<dict>
+			<key>fileRef</key>
+			<string>34C54DCB6C0C4D6AA04168AB</string>
+			<key>isa</key>
+			<string>PBXBuildFile</string>
+		</dict>
 		<key>4125B9AC8EA5528A99C4CDF9</key>
 		<dict>
 			<key>explicitFileType</key>
@@ -242,6 +331,17 @@
 			<string>Javelin Keystroke Viewer.app</string>
 			<key>sourceTree</key>
 			<string>BUILT_PRODUCTS_DIR</string>
+		</dict>
+		<key>42C63F3739DE4DE28FE18462</key>
+		<dict>
+			<key>isa</key>
+			<string>PBXFileReference</string>
+			<key>lastKnownFileType</key>
+			<string>sourcecode.swift</string>
+			<key>path</key>
+			<string>ReplayApp.swift</string>
+			<key>sourceTree</key>
+			<string>&lt;group&gt;</string>
 		</dict>
 		<key>434EECE7EB4B559189C0A839</key>
 		<dict>
@@ -258,6 +358,13 @@
 		<dict>
 			<key>fileRef</key>
 			<string>E3404F3BC60C5C1D976B2BFC</string>
+			<key>isa</key>
+			<string>PBXBuildFile</string>
+		</dict>
+		<key>4E47B0D8AADA44CB85DEEBA6</key>
+		<dict>
+			<key>fileRef</key>
+			<string>C3AA6847BC4A4B69A913B15E</string>
 			<key>isa</key>
 			<string>PBXBuildFile</string>
 		</dict>
@@ -431,6 +538,44 @@
 			<key>sourceTree</key>
 			<string>&lt;group&gt;</string>
 		</dict>
+		<key>86F962FC056B4A6DB35DE4E6</key>
+		<dict>
+			<key>fileRef</key>
+			<string>E3404F3BC60C5C1D976B2BFC</string>
+			<key>isa</key>
+			<string>PBXBuildFile</string>
+		</dict>
+		<key>89E2ACE8B2F242539D77B494</key>
+		<dict>
+			<key>buildActionMask</key>
+			<string>2147483647</string>
+			<key>files</key>
+			<array>
+				<string>DB85F05202E240D2BD04C587</string>
+				<string>12F05F6C781E43AFB5BA77A8</string>
+				<string>86F962FC056B4A6DB35DE4E6</string>
+				<string>A7FFFCFF0426438687E39406</string>
+				<string>1D05B64C1D3844AD89534EFA</string>
+			</array>
+			<key>isa</key>
+			<string>PBXSourcesBuildPhase</string>
+			<key>runOnlyForDeploymentPostprocessing</key>
+			<string>0</string>
+		</dict>
+		<key>955AAE91A8A34653A6453BFF</key>
+		<dict>
+			<key>children</key>
+			<array>
+				<string>42C63F3739DE4DE28FE18462</string>
+				<string>04FB18A614DA469EB6AEF93C</string>
+			</array>
+			<key>isa</key>
+			<string>PBXGroup</string>
+			<key>path</key>
+			<string>iOS</string>
+			<key>sourceTree</key>
+			<string>&lt;group&gt;</string>
+		</dict>
 		<key>9902FAD5C9FA597BADCE96DB</key>
 		<dict>
 			<key>buildSettings</key>
@@ -477,10 +622,30 @@
 			<key>isa</key>
 			<string>XCConfigurationList</string>
 		</dict>
+		<key>A031A684AC704D5F8EC5F654</key>
+		<dict>
+			<key>explicitFileType</key>
+			<string>wrapper.application</string>
+			<key>includeInIndex</key>
+			<string>0</string>
+			<key>isa</key>
+			<string>PBXFileReference</string>
+			<key>path</key>
+			<string>Javelin Replay.app</string>
+			<key>sourceTree</key>
+			<string>BUILT_PRODUCTS_DIR</string>
+		</dict>
 		<key>A3E47928DF38450E89D82A36</key>
 		<dict>
 			<key>fileRef</key>
 			<string>C3AA6847BC4A4B69A913B15E</string>
+			<key>isa</key>
+			<string>PBXBuildFile</string>
+		</dict>
+		<key>A459CAEA9C454B438AC33A4B</key>
+		<dict>
+			<key>fileRef</key>
+			<string>F6A320A433294A4892B72269</string>
 			<key>isa</key>
 			<string>PBXBuildFile</string>
 		</dict>
@@ -516,7 +681,15 @@
 			<array>
 				<string>13C3D003C6C251E9900F1990</string>
 				<string>78C498EBCD4258B7B208760D</string>
+				<string>B7413867688F4BE9BAFF114F</string>
 			</array>
+		</dict>
+		<key>A7FFFCFF0426438687E39406</key>
+		<dict>
+			<key>fileRef</key>
+			<string>3830831DB31B4AB3BFAA2CFF</string>
+			<key>isa</key>
+			<string>PBXBuildFile</string>
 		</dict>
 		<key>AD3F449154415BACA9BA5BAB</key>
 		<dict>
@@ -541,6 +714,68 @@
 			<string>PBXFrameworksBuildPhase</string>
 			<key>runOnlyForDeploymentPostprocessing</key>
 			<string>0</string>
+		</dict>
+		<key>B7413867688F4BE9BAFF114F</key>
+		<dict>
+			<key>buildConfigurationList</key>
+			<string>E2DB883C82C0412B92F761DC</string>
+			<key>buildPhases</key>
+			<array>
+				<string>89E2ACE8B2F242539D77B494</string>
+				<string>35F9900273C24030ACA400E0</string>
+			</array>
+			<key>buildRules</key>
+			<array/>
+			<key>dependencies</key>
+			<array/>
+			<key>isa</key>
+			<string>PBXNativeTarget</string>
+			<key>name</key>
+			<string>Javelin Replay</string>
+			<key>productName</key>
+			<string>Javelin Replay</string>
+			<key>productReference</key>
+			<string>A031A684AC704D5F8EC5F654</string>
+			<key>productType</key>
+			<string>com.apple.product-type.application</string>
+		</dict>
+		<key>BABF39A622F84BFA8A3A96D4</key>
+		<dict>
+			<key>buildSettings</key>
+			<dict>
+				<key>ARCHS</key>
+				<string>$(ARCHS_STANDARD)</string>
+				<key>CODE_SIGN_STYLE</key>
+				<string>Automatic</string>
+				<key>CURRENT_PROJECT_VERSION</key>
+				<string>1</string>
+				<key>GENERATE_INFOPLIST_FILE</key>
+				<string>YES</string>
+				<key>INFOPLIST_KEY_UIApplicationSceneManifest_Generation</key>
+				<string>YES</string>
+				<key>INFOPLIST_KEY_UILaunchScreen_Generation</key>
+				<string>YES</string>
+				<key>IPHONEOS_DEPLOYMENT_TARGET</key>
+				<string>16.0</string>
+				<key>MARKETING_VERSION</key>
+				<string>1.0</string>
+				<key>PRODUCT_BUNDLE_IDENTIFIER</key>
+				<string>org.javelin.keystrokeviewer.replay</string>
+				<key>PRODUCT_NAME</key>
+				<string>$(TARGET_NAME)</string>
+				<key>SDKROOT</key>
+				<string>iphoneos</string>
+				<key>SUPPORTED_PLATFORMS</key>
+				<string>iphoneos iphonesimulator</string>
+				<key>SWIFT_VERSION</key>
+				<string>5.0</string>
+				<key>TARGETED_DEVICE_FAMILY</key>
+				<string>1,2</string>
+			</dict>
+			<key>isa</key>
+			<string>XCBuildConfiguration</string>
+			<key>name</key>
+			<string>Debug</string>
 		</dict>
 		<key>BFEE8724236854E0824130EF</key>
 		<dict>
@@ -582,6 +817,13 @@
 			<string>default-steno-viewer.svg</string>
 			<key>sourceTree</key>
 			<string>&lt;group&gt;</string>
+		</dict>
+		<key>C7DC45EF0B104368B07730EF</key>
+		<dict>
+			<key>fileRef</key>
+			<string>04FB18A614DA469EB6AEF93C</string>
+			<key>isa</key>
+			<string>PBXBuildFile</string>
 		</dict>
 		<key>D3F307A0CA5E542A9E6F9AFA</key>
 		<dict>
@@ -633,6 +875,13 @@
 			<key>isa</key>
 			<string>PBXBuildFile</string>
 		</dict>
+		<key>DB85F05202E240D2BD04C587</key>
+		<dict>
+			<key>fileRef</key>
+			<string>6FC6BE6A072C4FD8A6EDDD21</string>
+			<key>isa</key>
+			<string>PBXBuildFile</string>
+		</dict>
 		<key>E07AE734E2F955F69F789C70</key>
 		<dict>
 			<key>children</key>
@@ -652,6 +901,20 @@
 			<string>16773A9E697055BFA1DB065B</string>
 			<key>isa</key>
 			<string>PBXBuildFile</string>
+		</dict>
+		<key>E2DB883C82C0412B92F761DC</key>
+		<dict>
+			<key>buildConfigurations</key>
+			<array>
+				<string>BABF39A622F84BFA8A3A96D4</string>
+				<string>19873EF3DDAE4EA7BB0F7E2E</string>
+			</array>
+			<key>defaultConfigurationIsVisible</key>
+			<string>0</string>
+			<key>defaultConfigurationName</key>
+			<string>Release</string>
+			<key>isa</key>
+			<string>XCConfigurationList</string>
 		</dict>
 		<key>E3404F3BC60C5C1D976B2BFC</key>
 		<dict>
@@ -732,6 +995,13 @@
 			<string>PBXSourcesBuildPhase</string>
 			<key>runOnlyForDeploymentPostprocessing</key>
 			<string>0</string>
+		</dict>
+		<key>FEA8005BBB014948839B6B51</key>
+		<dict>
+			<key>fileRef</key>
+			<string>434EECE7EB4B559189C0A839</string>
+			<key>isa</key>
+			<string>PBXBuildFile</string>
 		</dict>
 	</dict>
 	<key>rootObject</key>

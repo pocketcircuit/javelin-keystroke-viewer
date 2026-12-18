@@ -1,6 +1,11 @@
 import AppKit
 import SwiftUI
 
+private struct ConnectedViewer: View {
+    @ObservedObject var session: HIDSession
+    var body: some View { Viewer(keyboard: session.keyboard) }
+}
+
 private enum Theme: String, CaseIterable {
     case system = "Match System"
     case light = "Light"
@@ -29,7 +34,7 @@ final class Delegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     func applicationDidFinishLaunching(_ notification: Notification) {
         let savedTheme = UserDefaults.standard.string(forKey: themePreference).flatMap(Theme.init(rawValue:)) ?? .system
         NSApp.appearance = savedTheme.appearance
-        let content = NSHostingView(rootView: Viewer(session: session))
+        let content = NSHostingView(rootView: ConnectedViewer(session: session))
         panel = NSPanel(contentRect: NSRect(x: 0, y: 0, width: 620, height: 330),
                         styleMask: [.titled, .closable, .resizable, .nonactivatingPanel],
                         backing: .buffered, defer: false)

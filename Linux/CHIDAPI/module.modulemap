@@ -1,0 +1,4 @@
+module CHIDAPI [system] {
+    header "shim.h"
+    export *
+}

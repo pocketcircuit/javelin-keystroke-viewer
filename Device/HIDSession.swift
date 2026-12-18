@@ -2,7 +2,7 @@ import AppKit
 import IOKit.hid
 
 // All IOKit callbacks, timers, and UI updates share the main run loop.
-final class HIDSession: ObservableObject {
+final class HIDSession: ObservableObject, ConsoleReportWriter {
     enum Connection {
         case idle, connecting, connected, failed(String)
     }
@@ -39,14 +39,10 @@ final class HIDSession: ObservableObject {
     @Published var keyboard = KeyboardState()
     private var manager: IOHIDManager?
     private var device: IOHIDDevice?
-    private var channel: String?
-    private var token = ""
-    private enum Stage { case hello, info, subscribe, reporting, ready }
-    private var stage = Stage.hello
+    private var console = ConsoleSession()
     private var framer = Framer()
     private var timeout: Timer?
     private var retry: Timer?
-    private var subscribed = false
 
     func start() {
         guard manager == nil else { return }
@@ -70,8 +66,8 @@ final class HIDSession: ObservableObject {
             let session = Unmanaged<HIDSession>.fromOpaque(ctx).takeUnretainedValue()
             guard let dev = session.device, sender == Unmanaged.passUnretained(dev).toOpaque() else { return }
             let frames = session.framer.feed(Array(UnsafeBufferPointer(start: buffer, count: length)))
-            let token = session.token
-            for frame in frames where session.token == token { session.receive(frame) }
+            let token = session.console.token
+            for frame in frames where session.console.token == token { session.receive(frame) }
         }, context)
         IOHIDManagerScheduleWithRunLoop(manager, CFRunLoopGetMain(), CFRunLoopMode.commonModes.rawValue)
         let result = IOHIDManagerOpen(manager, IOOptionBits(kIOHIDOptionsTypeNone))
@@ -165,23 +161,16 @@ final class HIDSession: ObservableObject {
     }
 
     private func beginHandshake() {
-        token = UUID().uuidString
-        stage = .hello
-        command("hello " + token)
+        command(console.hello)
     }
 
-    private func send(_ text: String) -> Bool {
+    func writeReport(_ bytes: [UInt8]) -> Bool {
         guard let device else { return false }
-        for report in Console.reports(text, channel: channel) {
-            if IOHIDDeviceSetReport(device, kIOHIDReportTypeOutput, 0, report, report.count) != kIOReturnSuccess {
-                return false
-            }
-        }
-        return true
+        return IOHIDDeviceSetReport(device, kIOHIDReportTypeOutput, 0, bytes, bytes.count) == kIOReturnSuccess
     }
 
     private func command(_ text: String) {
-        guard send(text) else { fail("HID write failed"); return }
+        guard writeCommand(text, channel: console.channel) else { fail("HID write failed"); return }
         timeout?.invalidate()
         let timer = Timer(timeInterval: 3, repeats: false) { [weak self] timer in
             guard let self, self.timeout === timer else { return }
@@ -193,44 +182,14 @@ final class HIDSession: ObservableObject {
 
     private func receive(_ frame: String) {
         guard device != nil else { return }
-        if frame.hasPrefix("EV ") {
-            if subscribed || stage == .subscribe { keyboard.apply(frame) }
-            return
-        }
-        if stage == .hello {
-            let prefix = String(frame.prefix(3))
-            guard prefix.range(of: "^c[0-9]{2}$", options: .regularExpression) != nil,
-                  frame == prefix + " ID Hello " + token else { return }
-            channel = prefix
-            stage = .info
-            command("info")
-            return
-        }
-        guard let channel, frame.hasPrefix(channel + " ") else { return }
-        let reply = String(frame.dropFirst(4))
-        if reply.hasPrefix("ERR ") { fail(reply); return }
-        switch stage {
-        case .info:
-            let lines = reply.components(separatedBy: .newlines).map { $0.trimmingCharacters(in: .whitespaces) }
-            let prefix = "Configuration: "
-            guard let configuration = lines.first(where: { $0.hasPrefix(prefix) }),
-                  let board = BoardLayout(configuration: String(configuration.dropFirst(prefix.count))) else {
-                fail("Unsupported keyboard configuration", retryable: false)
-                return
-            }
-            keyboard.board = board
-            stage = .subscribe
-            command("enable_events button_state,paper_tape")
-        case .subscribe:
-            subscribed = true
-            stage = .reporting
-            command("run_script SlNTNAwACAABkFaSAQAAAA==")
-        case .reporting:
+        switch console.receive(frame, keyboard: &keyboard) {
+        case .ignore, .updated: break
+        case .write(let text): command(text)
+        case .connected:
             timeout?.invalidate()
-            stage = .ready
             connection = .connected
             menuDidChange?()
-        default: break
+        case .failed(let reason, let retryable): fail(reason, retryable: retryable)
         }
     }
 
@@ -243,14 +202,12 @@ final class HIDSession: ObservableObject {
     private func endSession(unsubscribe: Bool) {
         timeout?.invalidate()
         timeout = nil
-        if unsubscribe && subscribed { _ = send("disable_events button_state,paper_tape") }
+        if unsubscribe, let text = console.unsubscribe { _ = writeCommand(text, channel: console.channel) }
         device = nil
         active = nil
         errorDevice = nil
         connection = .idle
-        token = ""
-        subscribed = false
-        channel = nil
+        console = ConsoleSession()
         framer = Framer()
         keyboard.held = 0
     }

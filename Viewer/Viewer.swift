@@ -1,7 +1,7 @@
 import SwiftUI
 
 struct Viewer: View {
-    @ObservedObject var session: HIDSession
+    let keyboard: KeyboardState
     @Environment(\.colorScheme) private var colorScheme
 
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
@@ -10,10 +10,10 @@ struct Viewer: View {
 
     var body: some View {
         GeometryReader { geometry in
-            let layout = BoardLayout.displayed(selection: selection, board: session.keyboard.board)
+            let layout = BoardLayout.displayed(selection: selection, board: keyboard.board)
             let artwork = LayoutArtwork.layouts[layout]!
-            let size = artwork.image.size
-            let masks = layout.masks(for: session.keyboard.board)
+            let size = artwork.size
+            let masks = layout.masks(for: keyboard.board)
             let tapeHeight: CGFloat = 44
             let keyboardInset: CGFloat = 12
             let scale = min((geometry.size.width - 2 * keyboardInset) / size.width,
@@ -25,9 +25,9 @@ struct Viewer: View {
                 ZStack(alignment: .topLeading) {
                     ForEach(artwork.keys.indices, id: \.self) { index in
                         let rect = artwork.keys[index]
-                        let pressed = session.keyboard.held & masks[index] != 0
+                        let pressed = keyboard.held & masks[index] != 0
                         let shape = RoundedRectangle(cornerRadius: keyRadius)
-                        shape.fill(pressed ? Color.accentColor.opacity(0.70) : Color(nsColor: .controlBackgroundColor))
+                        shape.fill(pressed ? Color.accentColor.opacity(0.70) : artwork.keyBackground)
                             .overlay(shape.strokeBorder(pressed ? Color.accentColor : .clear, lineWidth: 4))
                             .frame(width: rect.width * scale, height: rect.height * scale)
                             .offset(x: rect.minX * scale, y: rect.minY * scale)
@@ -35,7 +35,7 @@ struct Viewer: View {
                             .accessibilityLabel("Key \(index + 1), \(layout.label(at: index))")
                             .accessibilityValue(pressed ? "Pressed" : "Released")
                     }
-                    Image(nsImage: artwork.image).renderingMode(.template).resizable()
+                    artwork.image.renderingMode(.template).resizable()
                             .foregroundStyle(.primary)
                             .frame(width: size.width * scale, height: size.height * scale)
                             .accessibilityHidden(true)
@@ -48,7 +48,7 @@ struct Viewer: View {
     }
 
     private func paperTape(radius: CGFloat, strokeWidth: CGFloat) -> some View {
-        let strokes = session.keyboard.tape
+        let strokes = keyboard.tape
         let spacing: CGFloat = 6
         let slots = CGFloat(KeyboardState.tapeCapacity)
         return GeometryReader { geometry in

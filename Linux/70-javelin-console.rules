@@ -1,0 +1,3 @@
+# Match the USB device and its console interface at different parent levels.
+SUBSYSTEM=="hidraw", ATTRS{idVendor}=="9000", ENV{.JAVELIN_VENDOR}="1"
+SUBSYSTEM=="hidraw", ENV{.JAVELIN_VENDOR}=="1", ATTRS{bInterfaceNumber}=="01", TAG+="uaccess"

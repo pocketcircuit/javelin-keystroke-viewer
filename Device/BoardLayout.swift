@@ -1,20 +1,20 @@
 import Foundation
 
-enum BoardLayout: String, CaseIterable {
+public enum BoardLayout: String, CaseIterable {
     case steno = "Default Steno"
     case uni = "The Uni"
     case polyglot = "The Polyglot"
     case asterisk = "The Asterisk"
 
-    static let preference = "viewerLayout"
+    public static let preference = "viewerLayout"
 
-    static let matchConnected = "Match Connected Board"
+    public static let matchConnected = "Match Connected Board"
 
-    static func displayed(selection: String, board: BoardLayout) -> BoardLayout {
+    public static func displayed(selection: String, board: BoardLayout) -> BoardLayout {
         BoardLayout(rawValue: selection) ?? board
     }
 
-    init?(configuration: String) {
+    public init?(configuration: String) {
         switch configuration {
         case _ where configuration.hasPrefix("uni_"): self = .uni
         case "polyglot": self = .polyglot
@@ -23,7 +23,7 @@ enum BoardLayout: String, CaseIterable {
         }
     }
 
-    var resource: String {
+    public var resource: String {
         switch self {
         case .uni: return "uni-layout"
         case .steno: return "default-steno-viewer"
@@ -51,10 +51,10 @@ enum BoardLayout: String, CaseIterable {
         ($0, $0.contacts.split(separator: " ").map { Set($0.split(separator: "|")) })
     })
 
-    var keyCount: Int { Self.contactGroups[self]!.count }
+    public var keyCount: Int { Self.contactGroups[self]!.count }
 
     // One mask for each displayed key, in the connected board's bit order.
-    func masks(for source: BoardLayout) -> [UInt64] {
+    public func masks(for source: BoardLayout) -> [UInt64] {
         let inputs = Self.contactGroups[source]!
         return Self.contactGroups[self]!.map { key in
             inputs.enumerated().reduce(UInt64(0)) { mask, input in
@@ -63,7 +63,7 @@ enum BoardLayout: String, CaseIterable {
         }
     }
 
-    func label(at index: Int) -> String {
+    public func label(at index: Int) -> String {
         let name = Self.contactGroups[self]![index].sorted()[0]
         if name.hasPrefix("*") { return "Star" }
         if name.hasPrefix("#") { return "Number bar" }
